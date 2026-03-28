@@ -1,0 +1,222 @@
+// import { ComboBoxComponent } from '@syncfusion/ej2-react-dropdowns';
+// import { Header } from 'components'
+// import React, { useState } from 'react'
+// import type { Route } from './+types/create-trip';
+// import { Coordinate, LayerDirective, LayersDirective, MapsComponent } from '@syncfusion/ej2-react-maps';
+// import { comboBoxItems, selectItems } from '~/constants';
+// import { formatKey } from '~/lib/utils';
+// import { world_map } from '~/constants/world_map';
+
+// // ✅ ADD HERE (top of file, before component)
+
+// type Country = {
+//   name: string;
+//   displayName: string;
+//   coordinates: number[];
+//   value: string;
+//   openStreetMap?: string;
+//   flag?: string;
+// };
+
+// // ✅ ADD HERE (top of file, after imports)
+
+// const countryNameMap: Record<string, string> = {
+//   "United States": "United States of America",
+//   "Russia": "Russian Federation",
+//   "South Korea": "Korea",
+//   "North Korea": "Democratic People's Republic of Korea",
+//   "Vietnam": "Viet Nam",
+//   "Tanzania": "United Republic of Tanzania",
+//   "Ivory Coast": "Côte d'Ivoire",
+//   "Syria": "Syrian Arab Republic",
+//   "Iran": "Iran (Islamic Republic of)",
+//   "Bolivia": "Bolivia (Plurinational State of)",
+//   "Venezuela": "Venezuela (Bolivarian Republic of)",
+// };
+
+// export const loader = async () => {
+//   const res = await fetch(
+//     "https://restcountries.com/v3.1/all?fields=name,latlng,flags,maps"
+//   );
+//   const data = await res.json();
+
+// return data.map((country: any) => {
+//     const apiName = country.name.common;
+
+//     return {
+//         name: apiName,
+//         displayName: `${country.flag} ${apiName}`,
+//         value: countryNameMap[apiName] || apiName, // ✅ FIX HERE
+//         coordinates: country.latlng,
+//         openStreetMap: country.maps?.openStreetMap,
+//     };
+// });
+// };
+
+// const CreateTrip = ({ loaderData }: Route.ComponentProps ) => {
+//     const countries = loaderData as Country[];
+
+//     const [formData, setFormData] = useState({
+//   country: countries[0]?.value || "",
+//   travelStyle: "",
+//   interest: "",
+//   budget: "",
+//   duration: 0,
+//   groupType: "",
+// });
+
+// const fixedWorldMap = {
+//   ...world_map,
+//   features: (world_map as any).features.map((f: any) => ({
+//     ...f,
+//     properties: {
+//       ...f.properties,
+//       name: f.properties.name || f.properties.admin,
+//     },
+//   })),
+// };
+
+//   const handleSubmit = async () =>{};
+
+//   const handleChange = (key: keyof TripFormData, value: string | number)  => {
+//     setFormData({ ...formData, [key]: value})
+//     }
+// const countryData = countries.map((country) => ({
+//   text: country.displayName, // ✅ show flag
+//   value: country.value,      // ✅ use clean name
+// }));
+
+// const normalize = (str: string) =>
+//   str.toLowerCase().replace(/[^a-z]/g, "");
+
+//  const selectedCountry = countries.find(
+//   (c) => normalize(c.value) === normalize(formData.country)
+// );
+
+// const mapData = [
+//   {
+//     country: formData.country, // must match world_map
+//     color: '#EA382E',
+//     coordinates: countries.find(
+//       (c) => c.value === formData.country
+//     )?.coordinates || []
+//   }
+// ];
+
+//   return (
+//     <main className="flex flex-col gap-10 pb-20 wrapper">
+//             <Header title="Add a New Trip" description="View and edit AI Generated travel plans" />
+
+//             <section className="mt-2.5 wrapper-md">
+//                 <form className="trip-form" onSubmit={handleSubmit}>
+//                     <div>
+//                         <label htmlFor="country">
+//                             Country
+//                         </label>
+//                         <ComboBoxComponent
+//   id="country"
+//   dataSource={countryData}
+//   fields={{ text: 'text', value: 'value' }}
+//   placeholder="Select a Country"
+//   className="combo-box"
+
+//   allowFiltering   // ✅ MUST ENABLE THIS
+
+//   filtering={(e) => {
+//     const query = e.text.toLowerCase();
+
+//     e.updateData(
+//       countries
+//         .filter((c) =>
+//           c.name.toLowerCase().includes(query)
+//         )
+//         .map((c) => ({
+//           text: c.displayName,
+//           value: c.value,
+//         }))
+//     );
+//   }}
+
+//   change={(e: { value: string | undefined }) => {
+//     if (e.value) {
+//       handleChange('country', e.value);
+//     }
+//   }}
+// />
+//                     </div>
+
+//                     <div>
+//                         <label htmlFor="duration">Duration</label>
+//                         <input
+//                             id="duration"
+//                             name="duration"
+//                             type="number"
+//                             placeholder="Enter a number of days"
+//                             className="form-input placeholder:text-gray-100"
+//                             onChange={(e) => handleChange('duration', Number(e.target.value))}
+//                         />
+//                     </div>
+
+//                     {selectItems.map((key) => (
+//                         <div key={key}>
+//                             <label htmlFor={key}>{formatKey(key)}</label>
+
+//                             <ComboBoxComponent
+//                                 id={key}
+//                                 dataSource={comboBoxItems[key].map((item) => ({
+//                                     text: item,
+//                                     value: item,
+//                                 }))}
+//                                 fields={{ text: 'text', value: 'value'}}
+//                                 placeholder={`Select ${formatKey(key)}`}
+//                                 change={(e: { value: string | undefined }) => {
+//                                     if(e.value) {
+//                                         handleChange(key, e.value)
+//                                     }
+//                                 }}
+//                                 allowFiltering
+//                                 filtering={(e) => {
+//   const query = e.text.toLowerCase();
+
+//   e.updateData(
+//     countries
+//       .filter((c) =>
+//         c.displayName.toLowerCase().includes(query)
+//       )
+//       .map((c) => ({
+//         text: c.displayName,
+//         value: c.value,
+//       }))
+//   );
+// }}
+//                                 className="combo-box"
+//                             />
+//                         </div>
+//                     ))}
+
+//                     <div>
+//                         <label htmlFor="location">
+//                             Location on the world map
+//                         </label>
+//                         <MapsComponent>
+//                             <LayersDirective>
+//                                 <LayerDirective
+//                                      shapeData={fixedWorldMap}   // ✅ use fixed map
+//   dataSource={mapData}
+//   shapePropertyPath="name"
+//   shapeDataPath="country"
+//   shapeSettings={{
+//     colorValuePath: "color",
+//     fill: "#E5E5E5"
+//   }}
+//                                 />
+//                             </LayersDirective>
+//                         </MapsComponent>
+//           </div>
+//         </form>
+//       </section>
+//     </main>
+//   )
+// }
+
+// export default CreateTrip

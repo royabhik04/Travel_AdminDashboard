@@ -1,0 +1,46 @@
+{
+  "name": "travel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "dev": "cross-env NODE_OPTIONS=--import=./instrument.server.mjs react-router dev",
+    "start": "cross-env NODE_OPTIONS=--import=./instrument.server.mjs react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@react-router/node": "7.12.0",
+    "@react-router/serve": "7.12.0",
+    "@sentry/profiling-node": "^10.43.0",
+    "@sentry/react-router": "^10.43.0",
+    "@syncfusion/ej2-base": "^32.2.6",
+    "@syncfusion/ej2-react-buttons": "^32.2.3",
+    "@syncfusion/ej2-react-charts": "^32.2.5",
+    "@syncfusion/ej2-react-dropdowns": "^32.2.4",
+    "@syncfusion/ej2-react-grids": "^32.2.5",
+    "@syncfusion/ej2-react-maps": "^32.2.4",
+    "@syncfusion/ej2-react-navigations": "^32.2.3",
+    "@syncfusion/ej2-react-splitbuttons": "^32.2.3",
+    "appwrite": "^23.0.0",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.19",
+    "isbot": "^5.1.31",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router": "7.12.0",
+    "tailwind-merge": "^3.5.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "7.12.0",
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/node": "^22",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "cross-env": "^10.1.0",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}
